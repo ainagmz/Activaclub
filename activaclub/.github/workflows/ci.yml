@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  qualitat:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: proves
+          MYSQL_DATABASE: activaclub_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -uroot -pproves" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_mysql, mbstring
+      - run: composer install --no-interaction --no-progress
+      - name: Anàlisi estàtica (PHPStan)
+        run: vendor/bin/phpstan analyse --no-progress
+      - name: Proves (PHPUnit)
+        run: vendor/bin/phpunit
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USUARI: root
+          DB_CONTRASENYA: proves

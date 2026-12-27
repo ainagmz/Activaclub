@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="ActivaClub"><directory>tests</directory></testsuite>
+    </testsuites>
+    <php>
+        <!-- Base de dades exclusiva per a les proves: s'esborra i es torna a crear a cada prova -->
+        <env name="DB_NOM" value="activaclub_test"/>
+    </php>
+</phpunit>
