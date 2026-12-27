@@ -1,5 +1,0 @@
-# Arrel del projecte: tot el que es demana es busca dins de public/.
-# Així config/, src/ i database/ no són mai accessibles des del navegador.
-Options -Indexes
-RewriteEngine On
-RewriteRule ^(.*)$ public/$1 [L]

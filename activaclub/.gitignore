@@ -1,8 +1,0 @@
-/config/config.php
-/vendor/
-/composer.phar
-.phpunit.result.cache
-.phpunit.cache/
-.DS_Store
-.vscode/
-.idea/
