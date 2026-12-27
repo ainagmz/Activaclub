@@ -1,0 +1,156 @@
+/* ActivaClub · Estils propis sobre Bootstrap 5. Mobile first. */
+@font-face { font-family: Barlow; src: url(../fonts/barlow-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Barlow; src: url(../fonts/barlow-latin-600-normal.woff2) format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url(../fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+    --pista: #1d3fbb;        /* blau de pista: 8,6:1 sobre blanc */
+    --pista-fosca: #142c85;
+    --pilota: #d8f04a;       /* groc de pilota: només com a fons amb text fosc */
+    --tinta: #161c2d;
+    --suau: #545d73;         /* 6,6:1 sobre blanc */
+    --linia: #d5daea;
+    --boira: #f1f4fc;
+    --perill: #b3261e;
+    --be: #17693a;
+    --bs-body-font-family: Barlow, system-ui, sans-serif;
+    --bs-body-color: var(--tinta);
+    --bs-body-font-size: 1.0625rem;
+    --bs-link-color-rgb: 29, 63, 187;
+    --bs-link-hover-color-rgb: 20, 44, 133;
+}
+
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding-block: 1.75rem 4rem; }
+main:focus { outline: none; }
+h1, h2, h3, .h4 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(1.8rem, 1.5rem + 1.4vw, 2.5rem); margin-bottom: .35rem; }
+h1:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--pista); outline-offset: 2px; }
+.capcalera :focus-visible { outline-color: var(--pilota); }
+
+.salta { position: absolute; left: 1rem; top: -4rem; z-index: 1100; background: var(--pilota); color: var(--tinta); padding: .6rem 1rem; border-radius: 0 0 .5rem .5rem; }
+.salta:focus { top: 0; }
+
+/* Capçalera */
+.capcalera { background: var(--pista); }
+.capcalera .navbar { --bs-navbar-color: #fff; --bs-navbar-hover-color: var(--pilota); --bs-navbar-active-color: #fff; --bs-navbar-brand-color: #fff; --bs-navbar-brand-hover-color: #fff; padding-block: .6rem; }
+.capcalera .navbar-brand { font-weight: 600; font-size: 1.3rem; display: flex; align-items: center; gap: .55rem; }
+.capcalera .navbar-brand img { border: 1px solid rgb(255 255 255 / .5); border-radius: 7px; }
+.capcalera .navbar-toggler { border-color: rgb(255 255 255 / .6); }
+.capcalera .navbar-toggler-icon { filter: brightness(0) invert(1); }
+.capcalera .nav-link { padding-block: .65rem; }
+.capcalera .nav-link[aria-current] { font-weight: 600; box-shadow: inset 0 -3px var(--pilota); }
+
+.peu { background: var(--boira); color: var(--suau); font-size: .95rem; padding-block: 1.1rem; }
+
+/* Botons */
+.btn { --bs-btn-padding-y: .6rem; --bs-btn-padding-x: 1.15rem; --bs-btn-font-weight: 600; --bs-btn-border-radius: .5rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.btn-pista { --bs-btn-bg: var(--pista); --bs-btn-color: #fff; --bs-btn-hover-bg: var(--pista-fosca); --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--pista-fosca); --bs-btn-active-color: #fff; --bs-btn-disabled-bg: #dfe3ee; --bs-btn-disabled-color: var(--suau); --bs-btn-disabled-opacity: 1; --bs-btn-disabled-border-color: transparent; }
+.btn-secundari { --bs-btn-color: var(--pista); --bs-btn-border-color: var(--pista); --bs-btn-hover-bg: var(--boira); --bs-btn-hover-color: var(--pista-fosca); --bs-btn-hover-border-color: var(--pista-fosca); --bs-btn-active-bg: var(--boira); --bs-btn-active-color: var(--pista-fosca); }
+.btn-perill { --bs-btn-color: var(--perill); --bs-btn-border-color: var(--perill); --bs-btn-hover-bg: var(--perill); --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--perill); --bs-btn-active-color: #fff; }
+.btn-petit { --bs-btn-padding-y: .4rem; --bs-btn-padding-x: .8rem; }
+.accions { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.intro { color: var(--suau); max-width: 60ch; margin-bottom: 1.5rem; }
+.cap-vista { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .75rem 1.5rem; margin-bottom: 1.25rem; }
+.cap-vista .intro { margin: 0; }
+.buit { background: var(--boira); border-radius: .75rem; padding: 2rem 1.25rem; text-align: center; color: var(--suau); }
+.buit p { margin-bottom: 1rem; }
+
+/* Filtres */
+.filtres { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--linia); }
+.filtres .ample { grid-column: 1 / -1; }
+.form-label { font-weight: 600; margin-bottom: .25rem; }
+.form-control, .form-select { min-height: 44px; border-color: #7b849c; border-radius: .5rem; }
+.form-control:focus, .form-select:focus, .form-check-input:focus { border-color: var(--pista); box-shadow: 0 0 0 3px rgb(29 63 187 / .25); }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--perill); }
+.form-check-input { border-color: #7b849c; width: 1.25em; height: 1.25em; }
+.form-check-input:checked { background-color: var(--pista); border-color: var(--pista); }
+.form-check-label { padding-left: .3rem; }
+.ajuda { color: var(--suau); font-size: .95rem; }
+.invalid-feedback { font-size: .98rem; color: var(--perill); }
+
+/* Horari: el llistat s'agrupa per dies, com el tauler d'un club */
+.dia { margin-top: 1.75rem; }
+.dia > h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+.horari { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.sessio { position: relative; display: grid; grid-template-columns: 4.4rem 1fr; gap: .15rem .9rem; padding: .95rem .25rem; border-bottom: 1px solid var(--linia); }
+.sessio:hover { background: var(--boira); }
+.sessio .hora { font-family: "Barlow Condensed", Barlow, sans-serif; font-weight: 600; font-size: 2rem; line-height: 1; color: var(--pista); font-variant-numeric: tabular-nums; }
+.sessio h3 { font-size: 1.2rem; margin: 0; }
+.sessio h3 a { color: inherit; text-decoration: none; }
+.sessio h3 a::after { content: ""; position: absolute; inset: 0; }
+.sessio:hover h3 a { text-decoration: underline; }
+.sessio .detalls { grid-column: 2; color: var(--suau); }
+.sessio .places { grid-column: 2; margin-top: .35rem; }
+
+.places { display: flex; align-items: center; gap: .65rem; font-weight: 600; }
+.barra { flex: 0 0 6rem; height: .6rem; border: 1px solid var(--pista); border-radius: 1rem; appearance: none; overflow: hidden; background: #fff; }
+.barra::-webkit-progress-bar { background: #fff; }
+.barra::-webkit-progress-value { background: var(--pista); }
+.barra::-moz-progress-bar { background: var(--pista); }
+.complet { color: var(--perill); }
+
+.etiqueta { display: inline-block; background: var(--boira); border-radius: .35rem; padding: .1rem .5rem; font-size: .95rem; font-weight: 600; }
+.etiqueta.meva { background: var(--pilota); }
+.etiqueta.inactiva { background: #e6e8ee; color: var(--suau); }
+
+/* Fitxa d'una activitat */
+.torna { display: inline-block; padding-block: .5rem; margin-bottom: .5rem; }
+.fitxa { display: grid; gap: 1.75rem; }
+.fitxa .descripcio { max-width: 62ch; white-space: pre-line; }
+.dades { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.25rem; margin: 0; }
+.dades dt { color: var(--suau); font-weight: 400; }
+.dades dd { margin: 0; font-weight: 600; }
+.quadre { border: 2px solid var(--pista); border-radius: .9rem; padding: 1.25rem; }
+.quadre .btn { width: 100%; margin-top: 1.1rem; }
+.quadre .places { margin-top: 1rem; }
+
+/* Formularis i taules */
+.formulari { max-width: 42rem; }
+.formulari .row { --bs-gutter-y: 1rem; }
+.formulari .accions { margin-top: 1.5rem; }
+.formulari-estret { max-width: 26rem; }
+.seccio { margin-top: 2.75rem; }
+.seccio h2 { font-size: 1.4rem; }
+.table { --bs-table-hover-bg: var(--boira); vertical-align: middle; }
+.table thead th { color: var(--suau); font-weight: 600; border-bottom: 2px solid var(--tinta); white-space: nowrap; }
+.table td.num, .table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table .accions { flex-wrap: nowrap; justify-content: flex-end; }
+.pagines { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+
+/* Al mòbil cada fila de la taula passa a ser una targeta */
+@media (max-width: 767.98px) {
+    .taula-mobil thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .taula-mobil, .taula-mobil tbody { display: block; }
+    .taula-mobil tr { display: block; padding: .9rem .25rem; border-bottom: 1px solid var(--linia); }
+    .taula-mobil td, .taula-mobil th[scope=row] { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .2rem 0; text-align: right; overflow-wrap: anywhere; }
+    .taula-mobil th[scope=row] { font-size: 1.15rem; text-align: left; }
+    .taula-mobil td[data-camp]::before { content: attr(data-camp); color: var(--suau); text-align: left; }
+    .taula-mobil .accions { justify-content: flex-start; padding-top: .5rem; }
+}
+
+/* Avisos */
+.avisos { position: fixed; inset: auto 1rem 1rem; z-index: 1090; display: grid; gap: .5rem; justify-items: center; pointer-events: none; }
+.avis { pointer-events: auto; display: flex; align-items: center; gap: .75rem; max-width: 34rem; background: var(--be); color: #fff; font-weight: 600; border-radius: .6rem; padding: .5rem .5rem .5rem 1.1rem; box-shadow: 0 6px 24px rgb(22 28 45 / .28); }
+.avis.error { background: var(--perill); }
+.avis button { background: none; border: 0; color: inherit; width: 44px; height: 44px; font-size: 1.4rem; line-height: 1; border-radius: .4rem; }
+.avis button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.modal-content { border: 0; border-radius: .9rem; }
+.modal-body { padding: 1.5rem; }
+
+@media (min-width: 768px) {
+    .filtres { grid-template-columns: 2fr 1fr 1.2fr 1.4fr; align-items: end; }
+    .filtres .ample { grid-column: auto; }
+    .filtres .form-check { grid-column: 1 / -1; }
+    .sessio { grid-template-columns: 5.5rem 1fr auto; align-items: center; }
+    .sessio .hora { grid-row: span 2; font-size: 2.4rem; }
+    .sessio .places { grid-column: 3; grid-row: 1 / span 2; margin: 0; min-width: 15rem; justify-content: flex-end; }
+}
+@media (min-width: 992px) {
+    .fitxa { grid-template-columns: 1fr 22rem; align-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}

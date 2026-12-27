@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ActivaClub</title>
+    <meta name="description" content="Activitats i inscripcions del club esportiu.">
+    <meta name="theme-color" content="#1d3fbb">
+    <link rel="icon" href="img/icona.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" type="module"></script>
+</head>
+<body>
+    <a class="salta" href="#contingut" id="salta">Ves al contingut</a>
+
+    <header class="capcalera">
+        <nav class="navbar navbar-expand-lg" aria-label="Principal">
+            <div class="container">
+                <a class="navbar-brand" href="#/activitats">
+                    <img src="img/icona.svg" alt="" width="32" height="32"> ActivaClub
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Única pàgina de l'aplicació: JavaScript hi pinta cada vista (SPA) -->
+    <main class="container" id="contingut" tabindex="-1">
+        <noscript><p class="buit">ActivaClub necessita JavaScript per funcionar.</p></noscript>
+    </main>
+
+    <footer class="peu">
+        <div class="container">ActivaClub · Projecte acadèmic de Programació d'Aplicacions en Tecnologia Web (UAB)</div>
+    </footer>
+
+    <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+    <div class="modal fade" id="confirmacio" tabindex="-1" aria-labelledby="confirmacio-titol" aria-describedby="confirmacio-text">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h2 class="h4" id="confirmacio-titol"></h2>
+                    <p id="confirmacio-text"></p>
+                    <div class="accions">
+                        <button type="button" class="btn btn-perill" id="confirmacio-si"></button>
+                        <button type="button" class="btn btn-secundari" data-bs-dismiss="modal">Torna enrere</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
